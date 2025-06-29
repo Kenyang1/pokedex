@@ -3,20 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My website</title>
-    <link rel="stylesheet" href="styles.css"> <!-- Ensure path is correct -->
+    <title>Pokemon Pokedex</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <input type="text" id="pokemonName" placeholder="Enter Pokemon Name">
-    <button id="fetchButton">Fetch Pokemon</button><br>
-    <div id="pokemonCard">
-        <img src="" alt="Pokemon Sprite" id="pokemonSprite" style="display: none;">
-        <label id="pokemonName1"></label>
-        <label id="pokemonID"></label>
-        <label id="pokemonHeight"></label>
-        <label id="pokemonWeight"></label>
+    <div class="pokedex-container">
+        <!-- Pokedex Top Section -->
+        <div class="pokedex-top">
+            <div class="main-screen">
+                <div class="input-section">
+                    <input type="text" id="pokemonName" placeholder="Enter Pokemon Name">
+                    <button id="fetchButton">SEARCH</button>
+                </div>
+                
+                <!-- Pokemon Card Display -->
+                <div id="pokemonCard">
+                    <img src="" alt="Pokemon Sprite" id="pokemonSprite" style="display: none;">
+                    <label id="pokemonName1"></label>
+                    <label id="pokemonID"></label>
+                    
+                    <!-- Types Section -->
+                    <div class="types-section">
+                        <label class="section-title">TYPES:</label>
+                        <div id="pokemonTypes" class="types-container"></div>
+                    </div>
+                    
+                    <!-- Abilities Section -->
+                    <div class="abilities-section">
+                        <label class="section-title">ABILITIES:</label>
+                        <div id="pokemonAbilities" class="abilities-container"></div>
+                    </div>
+                    
+                    <!-- Stats Section -->
+                    <div class="stats-section">
+                        <label class="section-title">BASE STATS:</label>
+                        <div id="pokemonStats" class="stats-container"></div>
+                    </div>
+                    
+                    <label id="pokemonHeight"></label>
+                    <label id="pokemonWeight"></label>
+                </div>
+                
+                <!-- Error Display -->
+                <div id="error" style="display: none;"></div>
+            </div>
+        </div>
+        
+        <!-- Pokedex Bottom Section -->
+        <div class="pokedex-bottom">
+            <div class="control-buttons">
+                <div class="control-button"></div>
+                <div class="control-button"></div>
+            </div>
+            
+            <div class="status-lights">
+                <div class="status-light red"></div>
+                <div class="status-light yellow"></div>
+                <div class="status-light green"></div>
+            </div>
+        </div>
     </div>
-    <div id="error" style="display: none; color: red;"></div>
-    <script src="index.js" type="module"></script> <!-- Ensure path is correct -->
+    
+    <script src="index.js" type="module"></script>
 </body>
 </html>
