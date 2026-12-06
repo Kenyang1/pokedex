@@ -101,3 +101,27 @@ footer a{color:inherit;text-underline-offset:2px}
   [data-state=loading] .lens{animation:pulse 1.2s ease-in-out infinite}
   @keyframes pulse{50%{opacity:.65}}
 }
+
+/* Keep the handheld shell continuous under iOS browser chrome. */
+@media (max-width:649px){
+  html,body{background:var(--case)}
+  body{min-height:100svh}
+  .device{width:100%;min-height:100svh;border-inline:0;box-shadow:none;
+    border-left:0;border-right:0}
+  .brand{padding-top:calc(.65rem + env(safe-area-inset-top, 0px));
+    padding-inline-start:max(1.05rem,calc(env(safe-area-inset-left, 0px) + .65rem));
+    padding-inline-end:max(1.05rem,calc(env(safe-area-inset-right, 0px) + .65rem))}
+  .brand::before{top:calc(.25rem + env(safe-area-inset-top, 0px))}
+  .brand-copy{right:max(1.2rem,calc(env(safe-area-inset-right, 0px) + .65rem))}
+  .display,.console{padding-inline-start:max(.85rem,calc(env(safe-area-inset-left, 0px) + .65rem));
+    padding-inline-end:max(.85rem,calc(env(safe-area-inset-right, 0px) + .65rem))}
+  #pokemonName{font-size:1rem;padding-block:.7rem}
+  .keypad button,.actions button{min-height:44px}
+  .feedback:empty{min-height:0;margin:0}
+  .feedback:empty + .quick{margin-top:.65rem}
+  footer{padding-bottom:calc(.8rem + env(safe-area-inset-bottom, 0px))}
+}
+@media (max-width:649px) and (orientation:portrait){
+  .display{padding-bottom:.85rem}
+  .screen{max-height:clamp(11rem,29svh,17rem)}
+}
