@@ -1,69 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pokemon Pokedex</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#cc164f">
+  <title>Pokédex | Field Guide</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="index.js" defer></script>
 </head>
 <body>
-    <div class="pokedex-container">
-        <!-- Pokedex Top Section -->
-        <div class="pokedex-top">
-            <div class="main-screen">
-                <div class="input-section">
-                    <input type="text" id="pokemonName" placeholder="Enter Pokemon Name">
-                    <button id="fetchButton">SEARCH</button>
-                </div>
-                
-                <!-- Pokemon Card Display -->
-                <div id="pokemonCard">
-                    <img src="" alt="Pokemon Sprite" id="pokemonSprite" style="display: none;">
-                    <label id="pokemonName1"></label>
-                    <label id="pokemonID"></label>
-                    
-                    <!-- Types Section -->
-                    <div class="types-section">
-                        <label class="section-title">TYPES:</label>
-                        <div id="pokemonTypes" class="types-container"></div>
-                    </div>
-                    
-                    <!-- Abilities Section -->
-                    <div class="abilities-section">
-                        <label class="section-title">ABILITIES:</label>
-                        <div id="pokemonAbilities" class="abilities-container"></div>
-                    </div>
-                    
-                    <!-- Stats Section -->
-                    <div class="stats-section">
-                        <label class="section-title">BASE STATS:</label>
-                        <div id="pokemonStats" class="stats-container"></div>
-                    </div>
-                    
-                    <label id="pokemonHeight"></label>
-                    <label id="pokemonWeight"></label>
-                </div>
-                
-                <!-- Error Display -->
-                <div id="error" style="display: none;"></div>
-            </div>
+  <main class="device" data-state="idle">
+    <header class="brand">
+      <div class="hardware" aria-hidden="true"><span class="lens"></span><span class="lights"><i></i><i></i><i></i></span></div>
+      <div class="brand-copy"><p class="eyebrow">FIELD GUIDE / 01</p><h1>Pokédex</h1><p class="subtitle">Explore the Pokémon database.</p></div>
+    </header>
+    <section class="display" aria-label="Pokémon display">
+      <div class="screen-frame"><div class="screen" id="pokemonScreen" aria-busy="false">
+        <span class="screen-id" id="pokemonID">FIELD SCANNER</span>
+        <div class="radar" aria-hidden="true"><span></span></div>
+        <img id="pokemonSprite" alt="" hidden>
+        <div class="screen-copy"><h2 id="pokemonName1">Ready to scan</h2><p id="screenHint">Enter a name or Pokédex number.</p><div id="pokemonTypes" class="types" hidden></div></div>
+      </div><span class="speaker" aria-hidden="true"></span></div>
+      <div class="dpad" aria-label="Result navigation">
+        <button type="button" data-neighbor="-1" aria-label="Previous Pokémon" title="Previous Pokémon" disabled>◀</button>
+        <span aria-hidden="true">◈</span>
+        <button type="button" data-neighbor="1" aria-label="Next Pokémon" title="Next Pokémon" disabled>▶</button>
+      </div>
+    </section>
+    <section class="console" aria-label="Search Pokémon">
+      <h2 class="console-title">Find a Pokémon</h2>
+      <form id="searchForm">
+        <label class="sr-only" for="pokemonName">Pokémon name or number</label>
+        <input id="pokemonName" placeholder="ENTER NAME OR NO." autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="48" aria-describedby="searchFeedback">
+        <div class="keypad" role="group" aria-label="Pokédex number keypad">
+          <button type="button" data-digit="0">0</button><button type="button" data-digit="1">1</button><button type="button" data-digit="2">2</button><button type="button" data-digit="3">3</button><button type="button" data-digit="4">4</button><button type="button" data-digit="5">5</button><button type="button" data-digit="6">6</button><button type="button" data-digit="7">7</button><button type="button" data-digit="8">8</button><button type="button" data-digit="9">9</button>
         </div>
-        
-        <!-- Pokedex Bottom Section -->
-        <div class="pokedex-bottom">
-            <div class="control-buttons">
-                <div class="control-button"></div>
-                <div class="control-button"></div>
-            </div>
-            
-            <div class="status-lights">
-                <div class="status-light red"></div>
-                <div class="status-light yellow"></div>
-                <div class="status-light green"></div>
-            </div>
-        </div>
-    </div>
-    
-    <script src="index.js" type="module"></script>
+        <div class="actions"><button id="fetchButton" type="submit">Search</button><button type="reset" class="clear">Clear</button><span class="ready-light" aria-hidden="true"></span></div>
+      </form>
+      <p class="feedback" id="searchFeedback" role="status" aria-live="polite"></p>
+      <div class="quick" aria-label="Example Pokémon"><span>Try</span><button type="button" data-example="pikachu">Pikachu</button><button type="button" data-example="bulbasaur">Bulbasaur</button><button type="button" data-example="eevee">Eevee</button></div>
+    </section>
+    <section class="details" id="pokemonCard" aria-label="Pokémon details" hidden>
+      <div class="detail-top"><div><p class="eyebrow">FIELD NOTES</p><h2>Overview</h2></div><dl class="measure"><div><dt>Height</dt><dd id="pokemonHeight"></dd></div><div><dt>Weight</dt><dd id="pokemonWeight"></dd></div></dl></div>
+      <section class="detail-block"><h3>Base stats</h3><div id="pokemonStats" class="stats"></div></section>
+      <section class="detail-block"><h3>Abilities</h3><ul id="pokemonAbilities" class="abilities"></ul></section>
+    </section>
+    <footer>Unofficial fan project · Pokémon data and sprites via <a href="https://pokeapi.co/">PokéAPI</a></footer>
+  </main>
 </body>
 </html>
